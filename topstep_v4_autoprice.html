@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopStep $50K · MGC / MNQ · 個人化條件式</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap');
+:root{
+  --bg:#07090c;--bg2:#0c0f14;--bg3:#111520;--bg4:#171c28;
+  --br:rgba(255,255,255,.055);--br2:rgba(255,255,255,.1);--br3:rgba(255,255,255,.17);
+  --tx:#cdd5e0;--mu:#4e5a6e;--hi:#8a98ad;
+  --g:#00d084;--gd:rgba(0,208,132,.12);--gb:rgba(0,208,132,.3);
+  --r:#ff4560;--rd:rgba(255,69,96,.12);--rb:rgba(255,69,96,.3);
+  --a:#ffb800;--ad:rgba(255,184,0,.1);--ab:rgba(255,184,0,.28);
+  --b:#5b8dee;--bd:rgba(91,141,238,.12);
+  --pu:#b197fc;--pud:rgba(177,151,252,.12);
+  --mono:'DM Mono',monospace;--sans:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{background:var(--bg);color:var(--tx);font-family:var(--sans);display:flex;flex-direction:column;}
+
+/* TOPBAR */
+.bar{flex-shrink:0;height:44px;display:flex;align-items:center;padding:0 14px;gap:9px;background:var(--bg2);border-bottom:1px solid var(--br);}
+.logo{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--a);letter-spacing:.1em;}
+.sep{width:1px;height:16px;background:var(--br2);}
+.sess-row{display:flex;gap:4px;}
+.sp{font-size:9px;font-family:var(--mono);padding:2px 8px;border-radius:20px;border:1px solid var(--br2);color:var(--mu);}
+.sp.on-a{border-color:var(--g);color:var(--g);background:var(--gd);}
+.sp.on-e{border-color:var(--b);color:var(--b);background:var(--bd);}
+.sp.on-u{border-color:#fb923c;color:#fb923c;background:rgba(251,146,60,.1);}
+.url-in{font-family:var(--mono);font-size:10px;background:var(--bg3);border:1px solid var(--br2);color:var(--tx);padding:3px 8px;border-radius:4px;outline:none;width:200px;}
+.url-in:focus{border-color:var(--a);}
+.cbtn{font-family:var(--mono);font-size:9px;padding:3px 9px;background:transparent;border:1px solid var(--a);color:var(--a);border-radius:4px;cursor:pointer;}
+.cbtn:hover{background:var(--ad);}
+.live-row{display:flex;align-items:center;gap:5px;font-size:10px;font-family:var(--mono);color:var(--mu);}
+.ld{width:5px;height:5px;border-radius:50%;background:var(--r);}
+.ld.on{background:var(--g);animation:blink 1.8s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.clk{font-family:var(--mono);font-size:11px;color:var(--mu);margin-left:auto;}
+
+/* ALERT BANNER */
+.alert-banner{flex-shrink:0;display:none;padding:9px 18px;font-family:var(--mono);font-size:11px;font-weight:500;align-items:center;gap:12px;border-bottom:1px solid;animation:fadeIn .35s;}
+.alert-banner.long {display:flex;background:var(--gd);border-color:var(--gb);color:var(--g);}
+.alert-banner.short{display:flex;background:var(--rd);border-color:var(--rb);color:var(--r);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+.ab-close{margin-left:auto;cursor:pointer;opacity:.5;font-size:15px;}
+.ab-close:hover{opacity:1;}
+
+/* LAYOUT */
+.layout{flex:1;display:grid;grid-template-columns:1fr 1fr 268px;overflow:hidden;}
+.panel{padding:12px 13px;overflow-y:auto;border-right:1px solid var(--br);}
+.side{padding:12px 13px;overflow-y:auto;background:var(--bg2);}
+
+/* SECTION */
+.sl{font-size:9px;font-family:var(--mono);color:var(--mu);letter-spacing:.1em;margin-bottom:5px;margin-top:10px;}
+.sl:first-child{margin-top:0;}
+.dvd{height:1px;background:var(--br);margin:9px 0;}
+
+/* ASSET HEADER */
+.ah{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;}
+.sym{font-family:var(--mono);font-size:16px;font-weight:500;}
+.sym-sub{font-size:9px;color:var(--mu);margin-top:1px;font-family:var(--mono);}
+.tagrow{display:flex;gap:3px;margin-top:4px;flex-wrap:wrap;}
+.tag{font-size:8px;font-family:var(--mono);padding:2px 5px;border-radius:3px;}
+.bias{font-size:9px;font-family:var(--mono);font-weight:500;padding:3px 9px;border-radius:4px;letter-spacing:.05em;}
+.bp-bull{background:var(--gd);color:var(--g);border:1px solid var(--gb);}
+.bp-bear{background:var(--rd);color:var(--r);border:1px solid var(--rb);}
+.bp-neut{background:var(--ad);color:var(--a);border:1px solid var(--ab);}
+.bp-hot{background:var(--gd);color:var(--g);border:1px solid var(--g);animation:pulse-b 1.2s infinite;}
+@keyframes pulse-b{0%,100%{border-color:var(--gb)}50%{border-color:var(--g)}}
+
+/* PRICE */
+.price-big{font-family:var(--mono);font-size:25px;font-weight:500;transition:color .25s;}
+.price-big.up{color:var(--g);} .price-big.dn{color:var(--r);}
+.price-chg{font-family:var(--mono);font-size:10px;margin-left:8px;}
+.pc-up{color:var(--g);}.pc-dn{color:var(--r);}
+.price-ts{font-size:9px;color:var(--mu);margin-top:2px;font-family:var(--mono);}
+
+/* TF GRID */
+.tf-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-bottom:7px;}
+.tfc{background:var(--bg3);border:1px solid var(--br);border-radius:5px;padding:6px 3px;text-align:center;cursor:pointer;transition:.15s;user-select:none;position:relative;}
+.tfc:hover{border-color:var(--br3);}
+.tfc.bull{background:var(--gd);border-color:var(--gb);}
+.tfc.bear{background:var(--rd);border-color:var(--rb);}
+.tfc.major-bull{border:2px solid var(--g);background:var(--gd);}
+.tfc.major-bear{border:2px solid var(--r);background:var(--rd);}
+.tf-name{font-family:var(--mono);font-size:9px;color:var(--mu);display:block;margin-bottom:2px;}
+.tf-icon{font-size:13px;line-height:1;display:block;}
+.tf-lbl{font-size:8px;font-family:var(--mono);margin-top:2px;display:block;}
+.tfc.bull .tf-lbl,.tfc.major-bull .tf-lbl{color:var(--g);}
+.tfc.bear .tf-lbl,.tfc.major-bear .tf-lbl{color:var(--r);}
+.tfc.neutral .tf-lbl{color:var(--mu);}
+.tf-major-tag{font-size:7px;font-family:var(--mono);padding:1px 3px;border-radius:2px;margin-top:2px;display:none;}
+.tfc.major-bull .tf-major-tag,.tfc.major-bear .tf-major-tag{display:inline-block;}
+.tfc.major-bull .tf-major-tag{background:var(--gb);color:var(--g);}
+.tfc.major-bear .tf-major-tag{background:var(--rb);color:var(--r);}
+
+/* SIGNAL PICKER (G3/G4) */
+.sig-section{background:var(--bg3);border:1px solid var(--br);border-radius:5px;padding:8px 10px;margin-bottom:7px;}
+.sig-sec-title{font-size:9px;font-family:var(--mono);color:var(--mu);margin-bottom:6px;letter-spacing:.06em;}
+.sig-pills{display:flex;flex-wrap:wrap;gap:4px;}
+.spill{font-size:9px;font-family:var(--mono);padding:3px 8px;border-radius:20px;border:1px solid var(--br2);color:var(--mu);background:var(--bg4);cursor:pointer;transition:.15s;user-select:none;}
+.spill:hover{border-color:var(--br3);}
+.spill.active-bull{background:var(--gd);border-color:var(--gb);color:var(--g);}
+.spill.active-bear{background:var(--rd);border-color:var(--rb);color:var(--r);}
+
+/* NO TRADE FLAGS */
+.flag-row{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px;}
+.flag-pill{font-size:9px;font-family:var(--mono);padding:3px 9px;border-radius:20px;border:1px solid var(--br2);color:var(--mu);background:var(--bg4);cursor:pointer;transition:.15s;user-select:none;}
+.flag-pill:hover{border-color:var(--r);}
+.flag-pill.flagged{background:var(--rd);border-color:var(--rb);color:var(--r);}
+
+/* VERDICT */
+.verdict{border-radius:5px;padding:9px 11px;border:1px solid var(--br);margin-bottom:9px;}
+.verdict.go-long {border-color:var(--gb);background:var(--gd);}
+.verdict.go-short{border-color:var(--rb);background:var(--rd);}
+.verdict.ready   {border-color:var(--ab);background:var(--ad);}
+.verdict.no-trade{border-color:var(--br);background:var(--bg3);}
+.verdict.no-trade-flag{border-color:var(--rb);background:var(--rd);}
+.vhead{display:flex;align-items:center;gap:7px;margin-bottom:3px;}
+.vicon{font-size:12px;}
+.vtitle{font-family:var(--mono);font-size:11px;font-weight:500;}
+.vbody{font-size:10px;color:var(--hi);line-height:1.6;}
+
+/* ZONE */
+.ztrack{position:relative;height:26px;background:var(--bg4);border-radius:4px;overflow:hidden;border:1px solid var(--br);margin-bottom:3px;}
+.zf{position:absolute;top:0;bottom:0;transition:left .5s,width .5s;}
+.zf-s{background:var(--gd);border-right:2px solid var(--g);}
+.zf-r{background:var(--rd);border-left:2px solid var(--r);}
+.zneedle{position:absolute;top:0;bottom:0;width:2px;background:var(--a);box-shadow:0 0 4px var(--a);transition:left .5s;}
+.zneedle::before{content:'▾';position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:6px;color:var(--a);}
+.zlbls{display:flex;justify-content:space-between;margin-bottom:7px;}
+.zlbl{font-size:8px;font-family:var(--mono);color:var(--mu);}
+
+/* LEVELS */
+.lvl{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:4px;margin-bottom:2px;background:var(--bg3);border:1px solid var(--br);transition:.2s;}
+.lvl.near-r{border-color:var(--r);background:var(--rd);}
+.lvl.near-s{border-color:var(--g);background:var(--gd);}
+.lvl.near-k{border-color:var(--a);background:var(--ad);}
+.lvl-dot{width:4px;height:4px;border-radius:50%;flex-shrink:0;}
+.ld-r{background:var(--r);}.ld-s{background:var(--g);}.ld-k{background:var(--a);}
+.lvl-name{font-size:9px;color:var(--hi);flex:1;}
+.lvl-price{font-family:var(--mono);font-size:10px;font-weight:500;min-width:55px;text-align:right;}
+.lvl-dist{font-family:var(--mono);font-size:9px;min-width:76px;text-align:right;}
+.ldr{color:var(--r);}.lds{color:var(--g);}
+
+/* RR */
+.rr-inputs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;margin-bottom:4px;}
+.rrf{background:var(--bg3);border:1px solid var(--br);border-radius:4px;padding:5px 7px;}
+.rrf label{display:block;font-size:8px;color:var(--mu);font-family:var(--mono);margin-bottom:2px;}
+.rrf input{width:100%;background:transparent;border:none;outline:none;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--tx);}
+.rr-results{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+.rrc{background:var(--bg3);border:1px solid var(--br);border-radius:4px;padding:5px 7px;text-align:center;}
+.rrc label{display:block;font-size:8px;color:var(--mu);font-family:var(--mono);margin-bottom:2px;}
+.rrc .rv{font-family:var(--mono);font-size:12px;font-weight:500;}
+.ts-warn{font-size:9px;color:var(--r);font-family:var(--mono);margin-top:3px;display:none;}
+.rr-ok{font-size:9px;color:var(--g);font-family:var(--mono);margin-top:3px;display:none;}
+
+/* SIDEBAR */
+.risk-card{background:var(--bg3);border:1px solid var(--br);border-radius:5px;padding:9px 11px;margin-bottom:6px;}
+.rc-title{font-family:var(--mono);font-size:9px;color:var(--mu);margin-bottom:6px;letter-spacing:.07em;}
+.rk-row{display:flex;justify-content:space-between;font-size:10px;padding:3px 0;border-bottom:1px solid var(--br);}
+.rk-row:last-child{border-bottom:none;}
+.rk-l{color:var(--mu);}
+.rk-v{font-family:var(--mono);font-weight:500;}
+.rk-g{color:var(--g);}.rk-r{color:var(--r);}.rk-a{color:var(--a);}
+.pb-track{height:5px;background:var(--bg4);border-radius:3px;overflow:hidden;margin:5px 0 2px;}
+.pb-fill{height:100%;border-radius:3px;transition:width .4s,background .4s;}
+.pb-lbls{display:flex;justify-content:space-between;font-size:8px;font-family:var(--mono);color:var(--mu);}
+
+/* CHECKLIST */
+.chk-item{display:flex;align-items:flex-start;gap:6px;padding:5px 8px;border-radius:4px;margin-bottom:2px;background:var(--bg3);border:1px solid var(--br);font-size:10px;cursor:pointer;transition:.15s;}
+.chk-item:hover{border-color:var(--br2);}
+.chk-item.done{background:var(--gd);border-color:var(--gb);}
+.chk-item.critical{border-left:2px solid var(--a);}
+.chk-item.critical.done{border-left-color:var(--g);}
+.chkbox{width:12px;height:12px;border-radius:2px;border:1px solid var(--br2);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:8px;}
+.chk-item.done .chkbox{background:var(--g);border-color:var(--g);color:#000;}
+.chk-txt{flex:1;color:var(--hi);line-height:1.4;}
+.chk-item.done .chk-txt{color:var(--g);}
+.chk-sum{font-size:9px;font-family:var(--mono);margin-top:3px;color:var(--mu);}
+
+/* TRADE LOG */
+.tl-inputs{display:flex;gap:3px;margin-bottom:4px;flex-wrap:wrap;}
+.tl-in{font-family:var(--mono);font-size:10px;background:var(--bg3);border:1px solid var(--br);color:var(--tx);padding:3px 6px;border-radius:3px;outline:none;}
+.tl-in:focus{border-color:var(--a);}
+.tl-btn{font-family:var(--mono);font-size:9px;padding:3px 8px;background:transparent;border:1px solid var(--br2);color:var(--hi);border-radius:3px;cursor:pointer;}
+.tl-btn:hover{border-color:var(--a);color:var(--a);}
+.tl-row{display:flex;gap:6px;align-items:center;font-size:9px;padding:4px 7px;border-radius:4px;background:var(--bg3);border:1px solid var(--br);margin-bottom:2px;font-family:var(--mono);}
+.tl-side{font-size:8px;font-weight:700;padding:1px 5px;border-radius:3px;}
+.tl-l{background:var(--gd);color:var(--g);}.tl-sh{background:var(--rd);color:var(--r);}
+.tl-sym{color:var(--mu);min-width:28px;}
+.tl-info{flex:1;color:var(--hi);}
+.lock-banner{display:none;padding:7px 11px;border-radius:4px;font-size:10px;font-family:var(--mono);background:var(--rd);border:1px solid var(--rb);color:var(--r);margin-bottom:6px;text-align:center;}
+.lock-banner.show{display:block;}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="logo">▸ TOPSTEP $50K</div>
+  <div class="sep"></div>
+  <div class="sess-row">
+    <div class="sp" id="sa">亞洲 06–14</div>
+    <div class="sp" id="se">歐洲 15–23</div>
+    <div class="sp" id="su">美國 21:30–04</div>
+  </div>
+  <div class="sep"></div>
+  <div class="live-row"><div class="ld" id="ld"></div><span id="ls">自動抓價啟動中...</span></div>
+  <div style="font-size:9px;font-family:var(--mono);color:var(--mu)" id="fetch-status">每 15 秒更新</div>
+  <div class="clk" id="clk">--:--:--</div>
+</div>
+
+<div class="alert-banner" id="ab">
+  <span id="ab-icon">▲</span>
+  <span id="ab-msg">大級別訊號出現</span>
+  <span id="ab-sym" style="opacity:.6;font-size:10px"></span>
+  <span class="ab-close" onclick="closeAlert()">✕</span>
+</div>
+
+<div class="layout">
+
+<!-- ══ MGC ══ -->
+<div class="panel">
+  <div class="ah">
+    <div>
+      <div class="sym">MGC <span style="font-size:11px;font-weight:400;color:var(--mu)">黃金微型</span></div>
+      <div class="sym-sub">每點 $1 · 最大風險 $300 = 300 pts</div>
+      <div class="tagrow">
+        <span class="tag" style="background:var(--rd);color:var(--r)">4H 空頭</span>
+        <span class="tag" style="background:var(--ad);color:var(--a)">楔形末端</span>
+        <span class="tag" style="background:var(--bd);color:var(--b)">逆勢短多</span>
+      </div>
+    </div>
+    <div class="bias bp-neut" id="gc-bias">觀察中</div>
+  </div>
+  <div style="display:flex;align-items:baseline;margin-bottom:2px">
+    <div class="price-big" id="gc-p">—</div>
+    <div class="price-chg" id="gc-c"></div>
+  </div>
+  <div class="price-ts" id="gc-ts">等待推送...</div>
+  <div class="dvd"></div>
+
+  <!-- G1: 4H/3H 大方向 -->
+  <div class="sl">G1 — 大方向K（4H / 3H）點擊設定訊號</div>
+  <div class="tf-grid">
+    <div class="tfc neutral" id="gc-4h" onclick="toggleTF('gc','4h',this,'major')">
+      <span class="tf-name">4H</span><span class="tf-icon">—</span><span class="tf-lbl">無</span>
+      <span class="tf-major-tag">大級別</span>
+    </div>
+    <div class="tfc neutral" id="gc-3h" onclick="toggleTF('gc','3h',this,'major')">
+      <span class="tf-name">3H</span><span class="tf-icon">—</span><span class="tf-lbl">無</span>
+      <span class="tf-major-tag">大級別</span>
+    </div>
+    <div class="tfc neutral" id="gc-1h" onclick="toggleTF('gc','1h',this,'confirm')">
+      <span class="tf-name">1H</span><span class="tf-icon">—</span><span class="tf-lbl">確認</span>
+    </div>
+    <div class="tfc neutral" id="gc-30m" onclick="toggleTF('gc','30m',this,'mid')">
+      <span class="tf-name">30M</span><span class="tf-icon">—</span><span class="tf-lbl">無</span>
+    </div>
+    <div class="tfc neutral" id="gc-15m" onclick="toggleTF('gc','15m',this,'mid')">
+      <span class="tf-name">15M</span><span class="tf-icon">—</span><span class="tf-lbl">無</span>
+    </div>
+    <div class="tfc neutral" id="gc-5m" onclick="toggleTF('gc','5m',this,'entry')">
+      <span class="tf-name">5M</span><span class="tf-icon">—</span><span class="tf-lbl">入場K</span>
+    </div>
+  </div>
+
+  <!-- G3/G4: 入場訊號類型 -->
+  <div class="sl">G3/G4 — 入場訊號類型（選擇你看到的K棒）</div>
+  <div class="sig-section">
+    <div class="sig-sec-title">多方訊號（點選有效的）</div>
+    <div class="sig-pills" id="gc-sig-bull">
+      <span class="spill" data-dir="bull" onclick="toggleSig('gc',this)">▲ 吞噬多K</span>
+      <span class="spill" data-dir="bull" onclick="toggleSig('gc',this)">▲ 錘頭</span>
+      <span class="spill" data-dir="bull" onclick="toggleSig('gc',this)">▲ 大下影線收回</span>
+      <span class="spill" data-dir="bull" onclick="toggleSig('gc',this)">▲ Pin Bar 多</span>
+      <span class="spill" data-dir="bull" onclick="toggleSig('gc',this)">▲ 趨勢K 多</span>
+      <span class="spill" data-dir="bull" onclick="toggleSig('gc',this)">▲ 低點回踩確認</span>
+    </div>
+    <div class="sig-sec-title" style="margin-top:6px">空方訊號（點選有效的）</div>
+    <div class="sig-pills" id="gc-sig-bear">
+      <span class="spill" data-dir="bear" onclick="toggleSig('gc',this)">▽ 吞噬空K</span>
+      <span class="spill" data-dir="bear" onclick="toggleSig('gc',this)">▽ 流星線</span>
+      <span class="spill" data-dir="bear" onclick="toggleSig('gc',this)">▽ 大上影線收回</span>
+      <span class="spill" data-dir="bear" onclick="toggleSig('gc',this)">▽ Pin Bar 空</span>
+      <span class="spill" data-dir="bear" onclick="toggleSig('gc',this)">▽ 趨勢K 空</span>
+      <span class="spill" data-dir="bear" onclick="toggleSig('gc',this)">▽ 高點回踩確認</span>
+    </div>
+  </div>
+
+  <!-- NO TRADE FLAGS -->
+  <div class="sl">NO TRADE 條件（任一點選 → 今日不進）</div>
+  <div class="flag-row" id="gc-flags">
+    <span class="flag-pill" onclick="toggleFlag('gc',this)">× 時框互相矛盾</span>
+    <span class="flag-pill" onclick="toggleFlag('gc',this)">× 現價距關鍵位 &gt;0.5%</span>
+  </div>
+
+  <!-- VERDICT -->
+  <div class="verdict no-trade" id="gc-vd">
+    <div class="vhead"><span class="vicon" id="gc-vi">○</span><span class="vtitle" id="gc-vt" style="color:var(--mu)">等待 G1 大方向訊號</span></div>
+    <div class="vbody" id="gc-vb">設定 4H/3H 訊號後自動判斷進場條件</div>
+  </div>
+
+  <div class="dvd"></div>
+
+  <!-- ZONE -->
+  <div class="sl">現價位置</div>
+  <div class="ztrack">
+    <div class="zf zf-s" id="gc-zs"></div><div class="zf zf-r" id="gc-zr"></div>
+    <div class="zneedle" id="gc-zn" style="left:50%"></div>
+  </div>
+  <div class="zlbls">
+    <span class="zlbl">4,500</span><span class="zlbl">4,580</span>
+    <span class="zlbl">4,630</span><span class="zlbl">4,680</span><span class="zlbl">4,750</span>
+  </div>
+
+  <!-- LEVELS -->
+  <div class="sl">關鍵價位</div>
+  <div class="lvl" id="gc-ra"><span class="lvl-dot ld-r"></span><span class="lvl-name">強阻力 / 空單進場</span><span class="lvl-price" style="color:var(--r)">4,680</span><span class="lvl-dist ldr" id="gc-ra-d">—</span></div>
+  <div class="lvl" id="gc-rb"><span class="lvl-dot ld-r"></span><span class="lvl-name">阻力下緣 / 空單觸發</span><span class="lvl-price" style="color:var(--r)">4,655</span><span class="lvl-dist ldr" id="gc-rb-d">—</span></div>
+  <div class="lvl" id="gc-k1"><span class="lvl-dot ld-k"></span><span class="lvl-name">楔形中心</span><span class="lvl-price" style="color:var(--a)">4,630</span><span class="lvl-dist" id="gc-k1-d">—</span></div>
+  <div class="lvl" id="gc-sa"><span class="lvl-dot ld-s"></span><span class="lvl-name">多單進場帶</span><span class="lvl-price" style="color:var(--g)">4,600</span><span class="lvl-dist lds" id="gc-sa-d">—</span></div>
+  <div class="lvl" id="gc-sb"><span class="lvl-dot ld-s"></span><span class="lvl-name">強支撐 / 止損上方</span><span class="lvl-price" style="color:var(--g)">4,550</span><span class="lvl-dist lds" id="gc-sb-d">—</span></div>
+  <div class="lvl" id="gc-kx"><span class="lvl-dot ld-k"></span><span class="lvl-name">4H 翻多關鍵</span><span class="lvl-price" style="color:var(--a)">4,700</span><span class="lvl-dist" id="gc-kx-d">—</span></div>
+
+  <div class="dvd"></div>
+
+  <!-- RR -->
+  <div class="sl">盈虧比計算 — MGC（每點 $1）</div>
+  <div class="rr-inputs">
+    <div class="rrf"><label>進場</label><input type="number" id="gc-e" placeholder="4600" step="0.5" oninput="calcRR('gc',1)"></div>
+    <div class="rrf"><label>止損 SL</label><input type="number" id="gc-sl" placeholder="4570" step="0.5" oninput="calcRR('gc',1)"></div>
+    <div class="rrf"><label>目標 TP</label><input type="number" id="gc-tp" placeholder="4690" step="0.5" oninput="calcRR('gc',1)"></div>
+  </div>
+  <div class="rr-results">
+    <div class="rrc"><label>風險 pts</label><div class="rv" id="gc-rsk" style="color:var(--r)">—</div></div>
+    <div class="rrc"><label>獲利 pts</label><div class="rv" id="gc-rwd" style="color:var(--g)">—</div></div>
+    <div class="rrc"><label>R:R</label><div class="rv" id="gc-rr" style="color:var(--a)">—</div></div>
+    <div class="rrc"><label>獲利 USD</label><div class="rv" id="gc-pnl" style="color:var(--g)">—</div></div>
+  </div>
+  <div class="ts-warn" id="gc-warn">⚠ 風險超過 $300</div>
+  <div class="rr-ok"   id="gc-ok">✓ R:R≥1:3，風險≤$300，符合 TopStep</div>
+</div>
+
+<!-- ══ MNQ ══ -->
+<div class="panel">
+  <div class="ah">
+    <div>
+      <div class="sym">MNQ <span style="font-size:11px;font-weight:400;color:var(--mu)">納指微型</span></div>
+      <div class="sym-sub">每點 $2 · 最大風險 $300 = 150 pts</div>
+      <div class="tagrow">
+        <span class="tag" style="background:var(--gd);color:var(--g)">趨勢多頭</span>
+        <span class="tag" style="background:var(--rd);color:var(--r)">阻力 28,000</span>
+        <span class="tag" style="background:var(--bd);color:var(--b)">順勢做多</span>
+      </div>
+    </div>
+    <div class="bias bp-bull" id="nq-bias">多頭結構</div>
+  </div>
+  <div style="display:flex;align-items:baseline;margin-bottom:2px">
+    <div class="price-big" id="nq-p">—</div>
+    <div class="price-chg" id="nq-c"></div>
+  </div>
+  <div class="price-ts" id="nq-ts">等待推送...</div>
+  <div class="dvd"></div>
+
+  <div class="sl">G1 — 大方向K（4H / 3H）點擊設定訊號</div>
+  <div class="tf-grid">
+    <div class="tfc neutral" id="nq-4h" onclick="toggleTF('nq','4h',this,'major')">
+      <span class="tf-name">4H</span><span class="tf-icon">—</span><span class="tf-lbl">無</span>
+      <span class="tf-major-tag">大級別</span>
+    </div>
+    <div class="tfc neutral" id="nq-3h" onclick="toggleTF('nq','3h',this,'major')">
+      <span class="tf-name">3H</span><span class="tf-icon">—</span><span class="tf-lbl">無</span>
+      <span class="tf-major-tag">大級別</span>
+    </div>
+    <div class="tfc neutral" id="nq-1h" onclick="toggleTF('nq','1h',this,'confirm')">
+      <span class="tf-name">1H</span><span class="tf-icon">—</span><span class="tf-lbl">確認</span>
+    </div>
+    <div class="tfc neutral" id="nq-30m" onclick="toggleTF('nq','30m',this,'mid')">
+      <span class="tf-name">30M</span><span class="tf-icon">—</span><span class="tf-lbl">無</span>
+    </div>
+    <div class="tfc neutral" id="nq-15m" onclick="toggleTF('nq','15m',this,'mid')">
+      <span class="tf-name">15M</span><span class="tf-icon">—</span><span class="tf-lbl">無</span>
+    </div>
+    <div class="tfc neutral" id="nq-5m" onclick="toggleTF('nq','5m',this,'entry')">
+      <span class="tf-name">5M</span><span class="tf-icon">—</span><span class="tf-lbl">入場K</span>
+    </div>
+  </div>
+
+  <div class="sl">G3/G4 — 入場訊號類型</div>
+  <div class="sig-section">
+    <div class="sig-sec-title">多方訊號</div>
+    <div class="sig-pills" id="nq-sig-bull">
+      <span class="spill" data-dir="bull" onclick="toggleSig('nq',this)">▲ 吞噬多K</span>
+      <span class="spill" data-dir="bull" onclick="toggleSig('nq',this)">▲ 錘頭</span>
+      <span class="spill" data-dir="bull" onclick="toggleSig('nq',this)">▲ 大下影線收回</span>
+      <span class="spill" data-dir="bull" onclick="toggleSig('nq',this)">▲ Pin Bar 多</span>
+      <span class="spill" data-dir="bull" onclick="toggleSig('nq',this)">▲ 趨勢K 多</span>
+      <span class="spill" data-dir="bull" onclick="toggleSig('nq',this)">▲ 低點回踩確認</span>
+    </div>
+    <div class="sig-sec-title" style="margin-top:6px">空方訊號</div>
+    <div class="sig-pills" id="nq-sig-bear">
+      <span class="spill" data-dir="bear" onclick="toggleSig('nq',this)">▽ 吞噬空K</span>
+      <span class="spill" data-dir="bear" onclick="toggleSig('nq',this)">▽ 流星線</span>
+      <span class="spill" data-dir="bear" onclick="toggleSig('nq',this)">▽ 大上影線收回</span>
+      <span class="spill" data-dir="bear" onclick="toggleSig('nq',this)">▽ Pin Bar 空</span>
+      <span class="spill" data-dir="bear" onclick="toggleSig('nq',this)">▽ 趨勢K 空</span>
+      <span class="spill" data-dir="bear" onclick="toggleSig('nq',this)">▽ 高點回踩確認</span>
+    </div>
+  </div>
+
+  <div class="sl">NO TRADE 條件</div>
+  <div class="flag-row" id="nq-flags">
+    <span class="flag-pill" onclick="toggleFlag('nq',this)">× 時框互相矛盾</span>
+    <span class="flag-pill" onclick="toggleFlag('nq',this)">× 現價距關鍵位 &gt;0.5%</span>
+  </div>
+
+  <div class="verdict no-trade" id="nq-vd">
+    <div class="vhead"><span class="vicon" id="nq-vi">○</span><span class="vtitle" id="nq-vt" style="color:var(--mu)">等待 G1 大方向訊號</span></div>
+    <div class="vbody" id="nq-vb">設定 4H/3H 訊號後自動判斷進場條件</div>
+  </div>
+
+  <div class="dvd"></div>
+
+  <div class="sl">現價位置</div>
+  <div class="ztrack">
+    <div class="zf zf-s" id="nq-zs"></div><div class="zf zf-r" id="nq-zr"></div>
+    <div class="zneedle" id="nq-zn" style="left:50%"></div>
+  </div>
+  <div class="zlbls">
+    <span class="zlbl">27,000</span><span class="zlbl">27,400</span>
+    <span class="zlbl">27,750</span><span class="zlbl">27,950</span><span class="zlbl">28,300</span>
+  </div>
+
+  <div class="sl">關鍵價位</div>
+  <div class="lvl" id="nq-ra"><span class="lvl-dot ld-r"></span><span class="lvl-name">強阻力 / 空單進場</span><span class="lvl-price" style="color:var(--r)">28,050</span><span class="lvl-dist ldr" id="nq-ra-d">—</span></div>
+  <div class="lvl" id="nq-rb"><span class="lvl-dot ld-r"></span><span class="lvl-name">中阻力 / 突破確認</span><span class="lvl-price" style="color:var(--r)">27,850</span><span class="lvl-dist ldr" id="nq-rb-d">—</span></div>
+  <div class="lvl" id="nq-k1"><span class="lvl-dot ld-k"></span><span class="lvl-name">整理帶中心</span><span class="lvl-price" style="color:var(--a)">27,750</span><span class="lvl-dist" id="nq-k1-d">—</span></div>
+  <div class="lvl" id="nq-sa"><span class="lvl-dot ld-s"></span><span class="lvl-name">多單進場 ★ 趨勢線</span><span class="lvl-price" style="color:var(--g)">27,550</span><span class="lvl-dist lds" id="nq-sa-d">—</span></div>
+  <div class="lvl" id="nq-sb"><span class="lvl-dot ld-s"></span><span class="lvl-name">趨勢線 / 硬止損上方</span><span class="lvl-price" style="color:var(--g)">27,380</span><span class="lvl-dist lds" id="nq-sb-d">—</span></div>
+  <div class="lvl" id="nq-kx"><span class="lvl-dot ld-k"></span><span class="lvl-name">長期大支撐</span><span class="lvl-price" style="color:var(--a)">26,220</span><span class="lvl-dist" id="nq-kx-d">—</span></div>
+
+  <div class="dvd"></div>
+
+  <div class="sl">盈虧比計算 — MNQ（每點 $2）</div>
+  <div class="rr-inputs">
+    <div class="rrf"><label>進場</label><input type="number" id="nq-e" placeholder="27550" step="0.25" oninput="calcRR('nq',2)"></div>
+    <div class="rrf"><label>止損 SL</label><input type="number" id="nq-sl" placeholder="27450" step="0.25" oninput="calcRR('nq',2)"></div>
+    <div class="rrf"><label>目標 TP</label><input type="number" id="nq-tp" placeholder="27850" step="0.25" oninput="calcRR('nq',2)"></div>
+  </div>
+  <div class="rr-results">
+    <div class="rrc"><label>風險 pts</label><div class="rv" id="nq-rsk" style="color:var(--r)">—</div></div>
+    <div class="rrc"><label>獲利 pts</label><div class="rv" id="nq-rwd" style="color:var(--g)">—</div></div>
+    <div class="rrc"><label>R:R</label><div class="rv" id="nq-rr" style="color:var(--a)">—</div></div>
+    <div class="rrc"><label>獲利 USD</label><div class="rv" id="nq-pnl" style="color:var(--g)">—</div></div>
+  </div>
+  <div class="ts-warn" id="nq-warn">⚠ 風險超過 $300</div>
+  <div class="rr-ok"   id="nq-ok">✓ R:R≥1:3，風險≤$300，符合 TopStep</div>
+</div>
+
+<!-- ══ SIDEBAR ══ -->
+<div class="side">
+
+  <div class="lock-banner" id="lock-banner">🔒 今日一單已完成 — 停止交易</div>
+
+  <div class="sl">TopStep $50K 風控</div>
+  <div class="risk-card">
+    <div class="rk-row"><span class="rk-l">帳戶</span><span class="rk-v rk-a">$50,000</span></div>
+    <div class="rk-row"><span class="rk-l">每日虧損上限</span><span class="rk-v rk-r">$1,000</span></div>
+    <div class="rk-row"><span class="rk-l">每單最大風險</span><span class="rk-v rk-a">$300</span></div>
+    <div class="rk-row"><span class="rk-l">最低 R:R</span><span class="rk-v rk-g">1 : 3</span></div>
+    <div class="rk-row"><span class="rk-l">今日已交易</span><span class="rk-v" id="tc" style="color:var(--g)">0 / 1</span></div>
+  </div>
+
+  <div class="risk-card">
+    <div class="rc-title">TODAY P&L</div>
+    <div class="rk-row"><span class="rk-l">已實現損益</span><span class="rk-v" id="tpnl" style="color:var(--mu)">$0</span></div>
+    <div class="rk-row"><span class="rk-l">剩餘空間</span><span class="rk-v rk-g" id="rem">$1,000</span></div>
+    <div class="pb-track"><div class="pb-fill" id="pb" style="width:0%;background:var(--g)"></div></div>
+    <div class="pb-lbls"><span>$0</span><span>$1,000 上限</span></div>
+    <div style="display:flex;gap:3px;margin-top:5px;">
+      <input class="tl-in" type="number" id="pnl-in" placeholder="損益 ±$" step="1" style="flex:1">
+      <button class="tl-btn" onclick="addPnl()">加入</button>
+      <button class="tl-btn" onclick="resetDay()" style="color:var(--r);border-color:var(--r)">清零</button>
+    </div>
+  </div>
+
+  <!-- 個人化進場 Checklist -->
+  <div class="sl">今日唯一一單 — 進場清單</div>
+  <div id="chklist">
+    <div class="chk-item critical" onclick="chk(this)"><div class="chkbox"></div><div class="chk-txt">★ G1：4H或3H 吞噬K / 大影線 / 趨勢K / 突破關鍵位</div></div>
+    <div class="chk-item critical" onclick="chk(this)"><div class="chkbox"></div><div class="chk-txt">★ G2：1H 同向確認（吞噬/趨勢K/站穩關鍵位）</div></div>
+    <div class="chk-item critical" onclick="chk(this)"><div class="chkbox"></div><div class="chk-txt">★ G3：30M/15M 同向訊號（吞噬/錘頭/Pin Bar/趨勢K/回踩）</div></div>
+    <div class="chk-item critical" onclick="chk(this)"><div class="chkbox"></div><div class="chk-txt">★ G4：5M 精確入場K收盤確認</div></div>
+    <div class="chk-item critical" onclick="chk(this)"><div class="chkbox"></div><div class="chk-txt">★ G5：現價在關鍵位 ±0.5% 以內</div></div>
+    <div class="chk-item critical" onclick="chk(this)"><div class="chkbox"></div><div class="chk-txt">★ R:R ≥ 1:3（計算器確認）</div></div>
+    <div class="chk-item critical" onclick="chk(this)"><div class="chkbox"></div><div class="chk-txt">★ 每口風險 ≤ $300</div></div>
+    <div class="chk-item critical" onclick="chk(this)"><div class="chkbox"></div><div class="chk-txt">★ 各時框方向一致（無矛盾）</div></div>
+    <div class="chk-item" onclick="chk(this)"><div class="chkbox"></div><div class="chk-txt">今日尚未交易（首單）</div></div>
+    <div class="chk-item" onclick="chk(this)"><div class="chkbox"></div><div class="chk-txt">市場節奏正常，情緒平穩</div></div>
+  </div>
+  <div class="chk-sum" id="chk-sum">0 / 10 — 前8項（★）全打勾才進場</div>
+
+  <div class="dvd"></div>
+
+  <div class="sl">今日交易記錄</div>
+  <div class="tl-inputs">
+    <select id="tl-sym" class="tl-in" style="width:50px"><option>MGC</option><option>MNQ</option></select>
+    <select id="tl-side" class="tl-in" style="width:44px"><option value="long">多</option><option value="short">空</option></select>
+    <input class="tl-in" type="number" id="tl-pnl" placeholder="P&L" step="1" style="width:65px">
+    <input class="tl-in" type="text"   id="tl-note" placeholder="備注" style="flex:1">
+    <button class="tl-btn" onclick="addTrade()">記</button>
+  </div>
+  <div id="tlog"><div style="font-size:9px;color:var(--mu);text-align:center;padding:8px;font-family:var(--mono)">今日尚無記錄</div></div>
+</div>
+</div>
+
+<script>
+// ── 時鐘 ──────────────────────────
+function p2(n){return String(n).padStart(2,'0');}
+function tick(){
+  const tw=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Taipei'}));
+  const h=tw.getHours(),m=tw.getMinutes(),s=tw.getSeconds();
+  document.getElementById('clk').textContent=`${p2(h)}:${p2(m)}:${p2(s)}`;
+  ['sa','se','su'].forEach(i=>document.getElementById(i).className='sp');
+  if(h>=6&&h<15)        document.getElementById('sa').className='sp on-a';
+  else if(h>=15&&h<22)  document.getElementById('se').className='sp on-e';
+  else                  document.getElementById('su').className='sp on-u';
+}
+setInterval(tick,1000); tick();
+
+// ── 狀態 ──────────────────────────
+const TF={gc:{},nq:{}};
+const FLAGS={gc:new Set(),nq:new Set()};
+const SIGS={gc:{bull:new Set(),bear:new Set()},nq:{bull:new Set(),bear:new Set()}};
+const MAJOR=['4h','3h'];
+
+// ── TF 切換 ───────────────────────
+function toggleTF(sym,tf,el,tier){
+  const cur=TF[sym][tf]||'neutral';
+  const next=cur==='neutral'?'bull':cur==='bull'?'bear':'neutral';
+  TF[sym][tf]=next;
+  const icons={neutral:'—',bull:'▲',bear:'▽'};
+  const lbls={neutral:tier==='major'?'無':tier==='confirm'?'確認':'無',bull:'多',bear:'空'};
+  el.querySelector('.tf-icon').textContent=icons[next];
+  el.querySelector('.tf-lbl').textContent=lbls[next];
+  const isMajor=MAJOR.includes(tf);
+  el.className='tfc '+(next==='neutral'?'neutral':isMajor?`major-${next}`:next);
+  if(isMajor&&next!=='neutral') triggerAlert(sym,tf,next);
+  updateVerdict(sym);
+}
+
+// ── 訊號 pill 切換 ────────────────
+function toggleSig(sym,el){
+  const dir=el.dataset.dir;
+  const set=SIGS[sym][dir];
+  const txt=el.textContent;
+  if(set.has(txt)){set.delete(txt);el.className='spill';}
+  else{set.add(txt);el.className=`spill active-${dir}`;}
+  updateVerdict(sym);
+}
+
+// ── NO TRADE flag ─────────────────
+function toggleFlag(sym,el){
+  const txt=el.textContent;
+  const s=FLAGS[sym];
+  if(s.has(txt)){s.delete(txt);el.classList.remove('flagged');}
+  else{s.add(txt);el.classList.add('flagged');}
+  updateVerdict(sym);
+}
+
+// ── 訊號提示音 ────────────────────
+function triggerAlert(sym,tf,dir){
+  const ab=document.getElementById('ab');
+  const label=sym==='gc'?'MGC 黃金':'MNQ 納指';
+  ab.className='alert-banner '+(dir==='bull'?'long':'short');
+  document.getElementById('ab-icon').textContent=dir==='bull'?'▲':'▽';
+  document.getElementById('ab-msg').textContent=`${tf.toUpperCase()} 大級別${dir==='bull'?'多頭吞噬 ▲ — 啟動今日一單程序':'空頭吞噬 ▽ — 啟動今日一單程序'}`;
+  document.getElementById('ab-sym').textContent=label;
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);
+    o.frequency.value=dir==='bull'?880:440;
+    g.gain.setValueAtTime(.3,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.5);
+    o.start();o.stop(ctx.currentTime+.5);
+  }catch(e){}
+}
+function closeAlert(){document.getElementById('ab').className='alert-banner';}
+
+// ── 判斷邏輯 ──────────────────────
+function updateVerdict(sym){
+  const st=TF[sym];
+  const flags=FLAGS[sym];
+  const sigs=SIGS[sym];
+  const vd=document.getElementById(`${sym}-vd`);
+  const vi=document.getElementById(`${sym}-vi`);
+  const vt=document.getElementById(`${sym}-vt`);
+  const vb=document.getElementById(`${sym}-vb`);
+  const bias=document.getElementById(`${sym}-bias`);
+
+  // NO TRADE flags 優先
+  if(flags.size>0){
+    const reasons=[...flags].join('、').replace(/×\s*/g,'');
+    vd.className='verdict no-trade-flag';
+    vi.textContent='×'; vt.textContent='NO TRADE — 放棄條件觸發'; vt.style.color='var(--r)';
+    vb.innerHTML=`放棄原因：${reasons}<br>今日不進場，等明天重置`;
+    bias.className='bias bp-neut'; bias.textContent='NO TRADE';
+    return;
+  }
+
+  const majorBull=MAJOR.some(t=>st[t]==='bull');
+  const majorBear=MAJOR.some(t=>st[t]==='bear');
+  const conf1hBull=st['1h']==='bull';
+  const conf1hBear=st['1h']==='bear';
+  const midBull=(st['30m']==='bull'||st['15m']==='bull');
+  const midBear=(st['30m']==='bear'||st['15m']==='bear');
+  const entry5Bull=st['5m']==='bull';
+  const entry5Bear=st['5m']==='bear';
+  const hasMidSig=sigs.bull.size>0||sigs.bear.size>0;
+  const sigDir=sigs.bull.size>sigs.bear.size?'bull':sigs.bear.size>sigs.bull.size?'bear':'neutral';
+
+  // 矛盾判斷（大方向不一致）
+  if(majorBull&&majorBear){
+    vd.className='verdict no-trade-flag';
+    vi.textContent='×'; vt.textContent='NO TRADE — 4H/3H 方向矛盾'; vt.style.color='var(--r)';
+    vb.innerHTML='4H 與 3H 訊號方向不一致，今日不進場';
+    bias.className='bias bp-neut'; bias.textContent='矛盾';
+    return;
+  }
+
+  if(majorBull&&conf1hBull&&midBull&&entry5Bull){
+    vd.className='verdict go-long';
+    vi.textContent='★'; vt.textContent='GO LONG ★ — 全條件對齊'; vt.style.color='var(--g)';
+    vb.innerHTML='G1大方向多 + G2 1H確認 + G3中級別 + G4 5M入場K<br>確認 R:R≥1:3 與風險≤$300 後執行，執行後關閉平台';
+    bias.className='bias bp-hot'; bias.textContent='GO LONG ★';
+  } else if(majorBear&&conf1hBear&&midBear&&entry5Bear){
+    vd.className='verdict go-short';
+    vi.textContent='★'; vt.textContent='GO SHORT ★ — 全條件對齊'; vt.style.color='var(--r)';
+    vb.innerHTML='G1大方向空 + G2 1H確認 + G3中級別 + G4 5M入場K<br>確認 R:R≥1:3 與風險≤$300 後執行，執行後關閉平台';
+    bias.className='bias bp-bear'; bias.textContent='GO SHORT ★';
+  } else if((majorBull&&conf1hBull&&midBull)||(majorBear&&conf1hBear&&midBear)){
+    const d=majorBull?'多':'空';
+    vd.className='verdict ready';
+    vi.textContent='◑'; vt.textContent=`等待 5M 入場K — ${d}方向已對齊`; vt.style.color='var(--a)';
+    vb.innerHTML=`G1+G2+G3 ${d}方向已確認<br>盯住 5M，等吞噬K / Pin Bar / 錘頭 / 趨勢K 出現後按鍵`;
+    bias.className='bias bp-neut'; bias.textContent=`準備${d}`;
+  } else if((majorBull&&conf1hBull)||(majorBear&&conf1hBear)){
+    const d=majorBull?'多':'空';
+    vd.className='verdict ready';
+    vi.textContent='◐'; vt.textContent=`等待 30M/15M 確認 — G1+G2 ${d}`; vt.style.color='var(--a)';
+    vb.innerHTML=`大方向 + 1H 已${d}方向<br>等 30M 或 15M 出現同向訊號`;
+    bias.className='bias bp-neut'; bias.textContent=`觀察${d}`;
+  } else if(majorBull||majorBear){
+    const d=majorBull?'多':'空';
+    vd.className='verdict ready';
+    vi.textContent='◐'; vt.textContent=`G1 ${d}頭訊號 — 等 1H 確認`; vt.style.color='var(--a)';
+    vb.innerHTML=`4H/3H 大方向${d}已出現，啟動今日一單程序<br>等 1H 出現同向吞噬K / 趨勢K / 站穩關鍵位`;
+    bias.className='bias bp-'+(d==='多'?'bull':'bear'); bias.textContent=`${d}方向準備`;
+  } else {
+    vd.className='verdict no-trade';
+    vi.textContent='○'; vt.textContent='NO TRADE — 等待 G1 大方向K'; vt.style.color='var(--mu)';
+    vb.innerHTML='4H / 3H 尚無吞噬K、大影線、趨勢K 或突破訊號<br>G1 不觸發，今日保持觀望';
+    bias.className='bias bp-neut'; bias.textContent='觀察中';
+  }
+}
+
+// ── RR 計算 ───────────────────────
+function calcRR(id,mult){
+  const e=+document.getElementById(`${id}-e`).value;
+  const sl=+document.getElementById(`${id}-sl`).value;
+  const tp=+document.getElementById(`${id}-tp`).value;
+  if(!e||!sl||!tp)return;
+  const risk=Math.abs(e-sl),reward=Math.abs(tp-e);
+  const ratio=reward/risk, riskUsd=risk*mult;
+  document.getElementById(`${id}-rsk`).textContent=risk.toFixed(1);
+  document.getElementById(`${id}-rwd`).textContent=reward.toFixed(1);
+  const rEl=document.getElementById(`${id}-rr`);
+  rEl.textContent='1:'+ratio.toFixed(2);
+  rEl.style.color=ratio>=3?'var(--g)':ratio>=2?'var(--a)':'var(--r)';
+  document.getElementById(`${id}-pnl`).textContent='$'+(reward*mult).toFixed(0);
+  const w=document.getElementById(`${id}-warn`),ok=document.getElementById(`${id}-ok`);
+  w.style.display=riskUsd>300?'block':'none';
+  ok.style.display=(riskUsd<=300&&ratio>=3)?'block':'none';
+}
+
+// ── 關鍵位距離 ────────────────────
+const GC_L={ra:4680,rb:4655,k1:4630,sa:4600,sb:4550,kx:4700};
+const NQ_L={ra:28050,rb:27850,k1:27750,sa:27550,sb:27380,kx:26220};
+function updateLvls(sym,price){
+  const map=sym==='gc'?GC_L:NQ_L;
+  Object.entries(map).forEach(([k,lvl])=>{
+    const el=document.getElementById(`${sym}-${k}-d`);if(!el)return;
+    const d=lvl-price,pct=d/price*100;
+    el.textContent=`${d>0?'+':''}${d.toFixed(1)} (${pct>0?'+':''}${pct.toFixed(2)}%)`;
+    el.className='lvl-dist '+(d>0?'ldr':'lds');
+    const row=document.getElementById(`${sym}-${k}`);if(!row)return;
+    const ab=Math.abs(pct);
+    row.className='lvl'+(ab<0.3?(d>0?' near-r':k[0]==='s'?' near-s':' near-k'):'');
+  });
+}
+function updateNeedle(sym,price){
+  const lo=sym==='gc'?4500:27000,hi=sym==='gc'?4750:28300;
+  const pct=Math.max(0,Math.min(1,(price-lo)/(hi-lo)))*100;
+  document.getElementById(`${sym}-zn`).style.left=pct+'%';
+  document.getElementById(`${sym}-zs`).style.cssText=`left:0;width:${Math.max(0,pct-4)}%`;
+  document.getElementById(`${sym}-zr`).style.cssText=`left:${Math.min(100,pct+4)}%;width:${Math.max(0,96-pct)}%`;
+}
+
+// ── 自動抓取現價（Yahoo Finance proxy）─────────────────
+const cache={GC:{p:null},NQ:{p:null}};
+// MGC = GC=F (COMEX Gold Futures), MNQ = NQ=F (Nasdaq-100 Futures)
+const SYMBOLS={GC:'GC=F',NQ:'NQ=F'};
+const PROXY='https://query1.finance.yahoo.com/v8/finance/chart/';
+let fetchOk=false;
+
+async function fetchPrice(sym){
+  const ticker=SYMBOLS[sym];
+  try{
+    const url=`${PROXY}${encodeURIComponent(ticker)}?interval=1m&range=1d&cors=true`;
+    const res=await fetch(url,{headers:{'Accept':'application/json'}});
+    if(!res.ok)throw new Error(res.status);
+    const data=await res.json();
+    const result=data?.chart?.result?.[0];
+    if(!result)throw new Error('no result');
+    // 最新收盤價 or 即時報價
+    const meta=result.meta;
+    const price=meta.regularMarketPrice||meta.previousClose;
+    if(!price||isNaN(price))throw new Error('no price');
+    return price;
+  }catch(e){
+    return null;
+  }
+}
+
+async function fetchAll(){
+  const [gcP,nqP]=await Promise.all([fetchPrice('GC'),fetchPrice('NQ')]);
+  const now=new Date().toISOString();
+  let ok=false;
+  if(gcP){upPanel('GC',gcP,cache.GC.p,now);ok=true;}
+  if(nqP){upPanel('NQ',nqP,cache.NQ.p,now);ok=true;}
+  if(ok!==fetchOk){
+    fetchOk=ok;
+    setConn(ok,ok?'Yahoo Finance 即時':'抓取失敗，重試中...');
+  }
+  if(!ok){
+    // fallback: try allorigins proxy
+    fetchViaProxy();
+  }
+}
+
+async function fetchViaProxy(){
+  for(const [sym,ticker] of Object.entries(SYMBOLS)){
+    try{
+      const url=`https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?interval=1m&range=1d`;
+      const wrap=`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+      const res=await fetch(wrap);
+      const outer=await res.json();
+      const data=JSON.parse(outer.contents);
+      const price=data?.chart?.result?.[0]?.meta?.regularMarketPrice;
+      if(price&&!isNaN(price)){
+        upPanel(sym,price,cache[sym].p,new Date().toISOString());
+        setConn(true,'Yahoo Finance (proxy)');
+        fetchOk=true;
+      }
+    }catch(e){}
+  }
+}
+
+function setConn(ok,msg){
+  document.getElementById('ld').className='ld'+(ok?' on':'');
+  document.getElementById('ls').textContent=msg;
+}
+
+// 啟動：立即抓一次，之後每15秒
+fetchAll();
+setInterval(fetchAll,15000);
+
+// 倒數計時顯示
+let countdown=15;
+setInterval(()=>{
+  countdown--;
+  if(countdown<=0)countdown=15;
+  const el=document.getElementById('fetch-status');
+  if(el)el.textContent=`${countdown}s 後更新`;
+},1000);
+function upPanel(sym,price,prev,ts){
+  const id=sym.toLowerCase();cache[sym]={p:price};
+  const el=document.getElementById(`${id}-p`);
+  const fmt=sym==='NQ'?{minimumFractionDigits:2,maximumFractionDigits:2}:{minimumFractionDigits:1,maximumFractionDigits:1};
+  el.textContent=price.toLocaleString('en-US',fmt);
+  const diff=prev?price-prev:0;
+  el.className='price-big'+(diff>0?' up':diff<0?' dn':'');
+  if(prev&&diff!==0){
+    const c=document.getElementById(`${id}-c`);
+    c.textContent=`${diff>0?'+':''}${diff.toFixed(sym==='NQ'?2:1)} (${(diff/prev*100).toFixed(2)}%)`;
+    c.className='price-chg '+(diff>0?'pc-up':'pc-dn');
+  }
+  if(ts)document.getElementById(`${id}-ts`).textContent='更新 '+new Date(ts).toLocaleTimeString('zh-TW');
+  updateLvls(id,price);updateNeedle(id,price);
+}
+
+// ── Checklist ─────────────────────
+function chk(el){
+  el.classList.toggle('done');
+  el.querySelector('.chkbox').textContent=el.classList.contains('done')?'✓':'';
+  const items=document.querySelectorAll('#chklist .chk-item');
+  const crit=document.querySelectorAll('#chklist .chk-item.critical');
+  const done=[...items].filter(i=>i.classList.contains('done')).length;
+  const critDone=[...crit].filter(i=>i.classList.contains('done')).length;
+  const sum=document.getElementById('chk-sum');
+  sum.textContent=`${done}/10 完成 — 必要 ${critDone}/8`;
+  sum.style.color=critDone===8?'var(--g)':critDone>=5?'var(--a)':'var(--mu)';
+}
+
+// ── P&L & Trade Log ───────────────
+let todayPnl=0,tradeCount=0,trades=[];
+function addPnl(){
+  const v=parseFloat(document.getElementById('pnl-in').value);
+  if(isNaN(v))return;
+  todayPnl+=v;document.getElementById('pnl-in').value='';refreshPnl();
+}
+function resetDay(){
+  todayPnl=0;tradeCount=0;trades=[];
+  document.getElementById('tc').textContent='0 / 1';
+  document.getElementById('tc').style.color='var(--g)';
+  document.getElementById('lock-banner').className='lock-banner';
+  document.querySelectorAll('.chk-item.done').forEach(i=>{i.classList.remove('done');i.querySelector('.chkbox').textContent='';});
+  document.getElementById('chk-sum').textContent='0 / 10 — 前8項（★）全打勾才進場';
+  document.getElementById('chk-sum').style.color='var(--mu)';
+  renderLog();refreshPnl();
+}
+function refreshPnl(){
+  const lim=1000,loss=Math.max(0,-todayPnl),pct=Math.min(100,loss/lim*100);
+  const bar=document.getElementById('pb');
+  bar.style.width=pct+'%';bar.style.background=pct>80?'var(--r)':pct>50?'var(--a)':'var(--g)';
+  const pe=document.getElementById('tpnl');
+  pe.textContent=(todayPnl>=0?'+$':'$')+Math.abs(todayPnl).toFixed(0);
+  pe.style.color=todayPnl>=0?'var(--g)':'var(--r)';
+  const rem=lim-loss;
+  const re=document.getElementById('rem');
+  re.textContent='$'+Math.max(0,rem).toFixed(0);
+  re.style.color=rem<200?'var(--r)':rem<500?'var(--a)':'var(--g)';
+}
+function addTrade(){
+  const sym=document.getElementById('tl-sym').value;
+  const side=document.getElementById('tl-side').value;
+  const pnl=parseFloat(document.getElementById('tl-pnl').value);
+  const note=document.getElementById('tl-note').value||'—';
+  if(isNaN(pnl))return;
+  if(tradeCount>=1){alert('🔒 今日一單已完成，停止交易。');return;}
+  trades.push({sym,side,pnl,note,t:new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'})});
+  tradeCount++;todayPnl+=pnl;
+  document.getElementById('tl-pnl').value='';document.getElementById('tl-note').value='';
+  document.getElementById('tc').textContent=`${tradeCount} / 1`;
+  document.getElementById('tc').style.color='var(--r)';
+  if(tradeCount>=1)document.getElementById('lock-banner').className='lock-banner show';
+  refreshPnl();renderLog();
+}
+function renderLog(){
+  const el=document.getElementById('tlog');
+  if(!trades.length){el.innerHTML='<div style="font-size:9px;color:var(--mu);text-align:center;padding:8px;font-family:var(--mono)">今日尚無記錄</div>';return;}
+  el.innerHTML=trades.map(t=>`<div class="tl-row"><span class="tl-side ${t.side==='long'?'tl-l':'tl-sh'}">${t.side==='long'?'多':'空'}</span><span class="tl-sym">${t.sym}</span><span class="tl-info">${t.t} ${t.note}</span><span class="tl-pnl" style="color:${t.pnl>=0?'var(--g)':'var(--r)'}">${t.pnl>=0?'+':''}$${t.pnl}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
